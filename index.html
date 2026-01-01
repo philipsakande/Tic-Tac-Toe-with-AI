@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMaster | Interactive To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- For icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1><i class="fas fa-tasks"></i> TaskMaster</h1>
+        <p class="subtitle">
+          A clean, interactive to-do list. Get things done.
+        </p>
+      </header>
+
+      <main class="app-main">
+        <!-- Input Section -->
+        <section class="input-section card">
+          <form id="task-form">
+            <div class="input-group">
+              <input
+                type="text"
+                id="task-input"
+                placeholder="What needs to be done?"
+                aria-label="Enter a new task"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="add-btn" aria-label="Add task">
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </div>
+            <div class="hint">
+              <i class="fas fa-lightbulb"></i> Press Enter or click "Add" to
+              insert a task.
+            </div>
+          </form>
+        </section>
+
+        <!-- Stats & Filters -->
+        <section class="controls-section card">
+          <div class="stats">
+            <span id="total-count">0</span> total •
+            <span id="pending-count">0</span> pending •
+            <span id="completed-count">0</span> completed
+          </div>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">
+              Completed
+            </button>
+          </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="list-section card">
+          <h2><i class="fas fa-list-ul"></i> Your Tasks</h2>
+          <div class="task-list-container">
+            <ul id="task-list">
+              <!-- Tasks will be inserted here by JavaScript -->
+              <li class="empty-state">
+                <i class="fas fa-clipboard-list fa-2x"></i>
+                <p>Your task list is empty. Add a task above to get started!</p>
+              </li>
+            </ul>
+          </div>
+          <!-- Bulk Actions -->
+          <div class="bulk-actions" id="bulk-actions">
+            <button id="clear-completed" class="btn-secondary">
+              <i class="fas fa-broom"></i> Clear Completed
+            </button>
+            <button id="clear-all" class="btn-danger">
+              <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+          </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips card">
+          <h3><i class="fas fa-star"></i> How to use</h3>
+          <ul>
+            <li><strong>Complete:</strong> Click the circle or task text.</li>
+            <li><strong>Edit:</strong> Double-click the task text.</li>
+            <li><strong>Delete:</strong> Click the trash icon.</li>
+            <li>
+              <strong>Filter:</strong> Use buttons to view All, Pending, or
+              Completed tasks.
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          Built with <i class="fas fa-heart" style="color: #e74c3c"></i> using
+          HTML, CSS & JavaScript
+        </p>
+        <p class="portfolio-link">
+          Part of my learning portfolio •
+          <a href="your-portfolio-url-here" target="_blank"
+            >View my other projects</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
